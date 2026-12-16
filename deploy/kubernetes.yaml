@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nexuswork-plugin-nacos
+  namespace: nexuswork
+  labels:
+    app: nexuswork-plugin-nacos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nexuswork-plugin-nacos
+  template:
+    metadata:
+      labels:
+        app: nexuswork-plugin-nacos
+    spec:
+      containers:
+        - name: nexuswork-plugin-nacos
+          image: ghcr.io/nexuscube-technology/nexuswork-plugin-nacos:1.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: TZ
+              value: "Asia/Shanghai"
+            - name: PUBLIC_BASE_URL
+              value: "http://nexuswork-plugin-nacos.nexuswork.svc.cluster.local:8080"
+            # 可选：与 NexusWork 插件实例中配置的 signingSecret 保持一致以开启双向 HMAC 验签
+            # - name: SIGNING_SECRET
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: nexuswork-plugin-nacos-secret
+            #       key: signingSecret
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nexuswork-plugin-nacos
+  namespace: nexuswork
+  labels:
+    app: nexuswork-plugin-nacos
+spec:
+  selector:
+    app: nexuswork-plugin-nacos
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

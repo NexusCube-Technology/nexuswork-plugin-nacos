@@ -1,0 +1,26 @@
+{
+  "key": "nacos_config",
+  "displayName": "Nacos 配置中心协同",
+  "subtitle": "发布单配置脱敏预览、DEV/PROD 键级 Diff、只读/受控写 MCP 工具与漂移巡检",
+  "version": "1.1.0",
+  "author": "NexusWork Official",
+  "category": "registry",
+  "description": "兼容开源 Nacos 1.x/2.x 与阿里云 MSE Nacos，支持无鉴权/账号密码/Bearer/MSE AK-SK 四种通用鉴权。在发布工作流中直接查看自动脱敏的线上配置、MD5、变更历史与环境 Diff，并向 AI 暴露受控 MCP 工具与流转门禁。",
+  "minPlatformVersion": "0.1.1",
+  "homepage": "https://github.com/NexusCube-Technology/nexuswork-plugin-nacos",
+  "runtime": {
+    "type": "container",
+    "image": "ghcr.io/nexuscube-technology/nexuswork-plugin-nacos:1.1.0",
+    "port": 8080,
+    "healthPath": "/healthz",
+    "cpuLimit": "200m",
+    "memoryLimit": "256Mi"
+  },
+  "tags": [
+    "nacos",
+    "mse",
+    "config-center",
+    "release-guard",
+    "mcp"
+  ]
+}
