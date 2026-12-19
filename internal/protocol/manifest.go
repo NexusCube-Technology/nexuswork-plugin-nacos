@@ -15,7 +15,7 @@ func BuildManifest(endpointURL string) Manifest {
 	}
 	return Manifest{
 		Key:           PluginKey,
-		DisplayName:   "Nacos 配置中心协同",
+		DisplayName:   "Nacos",
 		Category:      "registry",
 		CategoryLabel: "制品与配置中心",
 		Description:   "在发布工作流与独立大盘中安全查看脱敏 Nacos 配置、DEV/PROD 键级 Diff、变更历史与 MD5 核验，并提供只读/受控写 MCP 工具、流转门禁与定时漂移巡检。",
